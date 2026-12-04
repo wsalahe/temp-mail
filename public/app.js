@@ -244,6 +244,18 @@ async function boot() {
     el('domain').textContent = health.domain;
   } catch (e) { /* ignore */ }
   loadBoxes();
+
+  // #t=<token> opens a specific inbox (shareable link)
+  const hash = new URLSearchParams(location.hash.replace(/^#/, ''));
+  const shared = hash.get('t');
+  if (shared && !state.boxes.some((b) => b.token === shared)) {
+    try {
+      const data = await api('/api/inbox/' + encodeURIComponent(shared));
+      state.boxes.unshift({ address: data.address, token: shared, createdAt: data.createdAt });
+      saveBoxes();
+    } catch (e) { /* ignore bad link */ }
+  }
+
   if (state.boxes.length) await selectBox(state.boxes[0].token);
   else await createInbox();
 
