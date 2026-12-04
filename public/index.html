@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بريد مؤقت - Temp Mail</title>
+<meta name="description" content="بريد مؤقت على سيرفرك الخاص: عناوين لمرة واحدة وصندوق وارد لكل عنوان.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5v-11Zm2.2.5 6.8 5.2L18.8 7H5.2Z"/></svg>
+    <div>
+      <h1>بريد مؤقت</h1>
+      <p class="sub">Temp Mail · <span id="domain">...</span></p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <span id="status" class="status" title="حالة التحديث">جاهز</span>
+    <button id="refresh" class="btn ghost" type="button">تحديث</button>
+    <button id="new" class="btn" type="button">عنوان جديد</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="address-card">
+    <div class="address-row">
+      <input id="address" class="address" readonly value="" dir="ltr" aria-label="العنوان الحالي">
+      <button id="copy" class="btn copy" type="button">نسخ</button>
+    </div>
+    <div class="address-meta">
+      <span id="expiry">العنوان صالح ٢٤ ساعة</span>
+      <button id="clear" class="link-btn" type="button">حذف الرسائل</button>
+      <button id="drop" class="link-btn danger" type="button">حذف العنوان</button>
+    </div>
+  </section>
+
+  <section class="chips" id="chips" aria-label="عناويني"></section>
+
+  <section class="layout">
+    <div class="list-pane">
+      <div class="pane-head">
+        <h2>صندوق الوارد</h2>
+        <span id="count" class="badge">0</span>
+      </div>
+      <ul id="list" class="msg-list"></ul>
+      <div id="empty" class="empty">
+        <p>لا توجد رسائل بعد.</p>
+        <p class="muted">استخدم العنوان أعلاه للتسجيل في أي موقع، وستظهر رسالته هنا تلقائياً.</p>
+      </div>
+    </div>
+    <div class="view-pane" id="view">
+      <div class="view-empty muted">اختر رسالة لعرضها.</div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>الرسائل تُحذف تلقائياً بعد انتهاء المدة. لا تستخدم هذا العنوان لحسابات مهمة أو بنكية.</span>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>

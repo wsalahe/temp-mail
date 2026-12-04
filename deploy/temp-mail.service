@@ -1,0 +1,20 @@
+[Unit]
+Description=Temp Mail (self-hosted disposable inbox)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/temp-mail
+EnvironmentFile=/opt/temp-mail/.env
+ExecStart=/usr/bin/node src/server.js
+Restart=always
+RestartSec=3
+# Port 25 without running as root:
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+User=tempmail
+Group=tempmail
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
