@@ -1,0 +1,10 @@
+name = "temp-mail"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+MAIL_DOMAIN = "tempmail.muslimplus.dpdns.org"
+
+[[kv_namespaces]]
+binding = "INBOX"
+id = "REPLACE_WITH_KV_ID"
